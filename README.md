@@ -19,7 +19,7 @@ In another terminal, run `pnpm install --frozen-lockfile` and `pnpm run dev` fro
 
 ## Publish today
 
-The [Pages workflow](.github/workflows/pages.yml) rebuilds data and the frontend, then publishes a static site. Create a public GitHub repository, push the `portfolio-completion` branch, set Settings → Pages → Build and deployment → GitHub Actions, and run **Publish TrendPulse**. Confirm the workflow's deployment URL and test it on desktop and phone. A public URL is not yet verified.
+The [Pages workflow](.github/workflows/pages.yml) rebuilds data and the frontend, then publishes a static site. Set Settings → Pages → Build and deployment → GitHub Actions, then run **Publish TrendPulse** on `main`. Confirm the workflow's deployment URL and test it on desktop and phone. A public URL is not yet verified.
 
 The public Pages site contains only exported analytical JSON; the local FastAPI service is available for development. The repository includes the original Wikimedia response evidence. Review its size and public visibility before pushing. No secrets belong in Git.
 
