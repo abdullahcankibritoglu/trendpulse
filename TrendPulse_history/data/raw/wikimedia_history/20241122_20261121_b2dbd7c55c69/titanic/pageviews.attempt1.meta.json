@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "titanic",
+    "label": "Titanic (1997)",
+    "category": "films",
+    "wiki_article": "Titanic_(1997_film)"
+  },
+  "requested_at_utc": "2026-11-22T08:54:19.160330+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Titanic_%281997_film%29/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Titanic_%281997_film%29/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "5364f85cb64564bc1e8add6e6d36717068aeb5ffd841c369e40cde29c41b2424",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "Titanic_(1997_film)"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

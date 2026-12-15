@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "barbie",
+    "label": "Barbie",
+    "category": "films",
+    "wiki_article": "Barbie_(film)"
+  },
+  "requested_at_utc": "2026-11-22T08:54:32.956597+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Barbie_%28film%29/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Barbie_%28film%29/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "e326966aae998a7312e7a2a02e577f79d9438e2f2535269e1b26246bf60ab934",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "Barbie_(film)"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

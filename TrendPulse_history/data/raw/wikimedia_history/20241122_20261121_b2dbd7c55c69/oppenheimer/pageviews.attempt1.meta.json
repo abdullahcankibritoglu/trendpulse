@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "oppenheimer",
+    "label": "Oppenheimer",
+    "category": "films",
+    "wiki_article": "Oppenheimer_(film)"
+  },
+  "requested_at_utc": "2026-11-22T08:54:23.816346+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Oppenheimer_%28film%29/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Oppenheimer_%28film%29/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "e9a874edf1049cdaffc907b8ce7e60801e32bdaf6c7194d82ddad15420401bd2",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "Oppenheimer_(film)"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

@@ -1,0 +1,584 @@
+{
+  "batch_id": "20241122_20261121_b2dbd7c55c69",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "planned_topics": 30,
+  "checked_topics": 30,
+  "received_topics": 30,
+  "flagged_topics": 0,
+  "received_rows": 21900,
+  "failed_topics": [],
+  "unvisited_topics": [],
+  "topics": [
+    {
+      "id": "nvidia",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Nvidia"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "amd",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "AMD"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "intel",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Intel"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "microsoft",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Microsoft"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "apple",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Apple_Inc."
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "google",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Google"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "amazon",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Amazon_(company)"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "tesla",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Tesla,_Inc."
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "samsung",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Samsung_Electronics"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "netflix",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Netflix"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "minecraft",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Minecraft"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "fortnite",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Fortnite"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "roblox",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Roblox"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "league_of_legends",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "League_of_Legends"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "valorant",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Valorant"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "counter_strike_2",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Counter-Strike_2"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "dota_2",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Dota_2"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "genshin_impact",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Genshin_Impact"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "gta_v",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Grand_Theft_Auto_V"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "elden_ring",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Elden_Ring"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "interstellar",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Interstellar_(film)"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "inception",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Inception"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "dark_knight",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "The_Dark_Knight"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "avatar",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Avatar_(2009_film)"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "titanic",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Titanic_(1997_film)"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "oppenheimer",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Oppenheimer_(film)"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "dune",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Dune_(2021_film)"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "barbie",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "Barbie_(film)"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "matrix",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "The_Matrix"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "lotr_fellowship",
+      "status_code": 200,
+      "quality": {
+        "row_count": 730,
+        "expected_days": 730,
+        "unique_dates": 730,
+        "missing_dates": [],
+        "duplicate_dates": [],
+        "out_of_range_dates": [],
+        "malformed_rows": 0,
+        "zero_view_rows": 0,
+        "returned_articles": [
+          "The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring"
+        ],
+        "quality_flags": []
+      },
+      "error": null
+    }
+  ]
+}

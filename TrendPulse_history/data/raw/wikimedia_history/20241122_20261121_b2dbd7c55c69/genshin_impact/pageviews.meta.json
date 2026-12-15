@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "genshin_impact",
+    "label": "Genshin Impact",
+    "category": "games",
+    "wiki_article": "Genshin_Impact"
+  },
+  "requested_at_utc": "2026-11-22T08:53:46.372185+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Genshin_Impact/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Genshin_Impact/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "0aaae5ed45a35514a10e2328369ea46872eadb1d774ec9787f1b809d9a606411",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "Genshin_Impact"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

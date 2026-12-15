@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "roblox",
+    "label": "Roblox",
+    "category": "games",
+    "wiki_article": "Roblox"
+  },
+  "requested_at_utc": "2026-11-22T08:53:23.184843+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Roblox/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Roblox/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "ac2f5206bfd363744f87a979f19f14877c395dbcbd7a29a240aea9d2feba19bc",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "Roblox"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

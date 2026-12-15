@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "dota_2",
+    "label": "Dota 2",
+    "category": "games",
+    "wiki_article": "Dota_2"
+  },
+  "requested_at_utc": "2026-11-22T08:53:41.600404+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Dota_2/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Dota_2/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "6938d06f9282dc2d9023ff7ae92d940606e975c6ed926a62f67aa519451e1eea",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "Dota_2"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

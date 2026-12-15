@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "lotr_fellowship",
+    "label": "The Fellowship of the Ring",
+    "category": "films",
+    "wiki_article": "The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring"
+  },
+  "requested_at_utc": "2026-11-22T08:54:43.007953+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/The_Lord_of_the_Rings%3A_The_Fellowship_of_the_Ring/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/The_Lord_of_the_Rings%3A_The_Fellowship_of_the_Ring/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "e98ead29c6c9b39f6d43a7ef8e52b711ccf03f9997eaca44f8736a26e31552ff",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

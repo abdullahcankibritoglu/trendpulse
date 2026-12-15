@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "dark_knight",
+    "label": "The Dark Knight",
+    "category": "films",
+    "wiki_article": "The_Dark_Knight"
+  },
+  "requested_at_utc": "2026-11-22T08:54:10.051951+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/The_Dark_Knight/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/The_Dark_Knight/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "8b7a02f13844e8e5fe7b3c0e95c0b4998ea582ff4e1981a0958c3a4051268979",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "The_Dark_Knight"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

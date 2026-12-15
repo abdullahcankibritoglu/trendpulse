@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "amd",
+    "label": "AMD",
+    "category": "technology",
+    "wiki_article": "AMD"
+  },
+  "requested_at_utc": "2026-11-22T08:52:29.663675+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/AMD/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/AMD/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "a8e6ba3d2c6b5818d0cdab0f3caa0331f8829ba46b0a8e7f227de2e3d1d33b06",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "AMD"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

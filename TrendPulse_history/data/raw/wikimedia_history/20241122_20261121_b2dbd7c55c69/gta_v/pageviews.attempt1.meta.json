@@ -1,0 +1,33 @@
+{
+  "topic": {
+    "id": "gta_v",
+    "label": "Grand Theft Auto V",
+    "category": "games",
+    "wiki_article": "Grand_Theft_Auto_V"
+  },
+  "requested_at_utc": "2026-11-22T08:53:51.877073+00:00",
+  "request_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Grand_Theft_Auto_V/daily/2024112200/2026112100",
+  "final_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Grand_Theft_Auto_V/daily/2024112200/2026112100",
+  "start": "2024-11-22",
+  "end": "2026-11-21",
+  "attempt": 1,
+  "status_code": 200,
+  "content_type": "application/json; charset=utf-8",
+  "retry_after": null,
+  "sha256": "ea1139631001333edb55d0c8380795c03ef1166f94fe7414cff2a7dc8fe839a6",
+  "quality": {
+    "row_count": 730,
+    "expected_days": 730,
+    "unique_dates": 730,
+    "missing_dates": [],
+    "duplicate_dates": [],
+    "out_of_range_dates": [],
+    "malformed_rows": 0,
+    "zero_view_rows": 0,
+    "returned_articles": [
+      "Grand_Theft_Auto_V"
+    ],
+    "quality_flags": []
+  },
+  "error": null
+}

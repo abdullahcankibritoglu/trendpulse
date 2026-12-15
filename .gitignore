@@ -1,0 +1,17 @@
+.venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/processed/
+data/warehouse/
+data/checkpoints/
+logs/
+data/analytical/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.duckdb*
