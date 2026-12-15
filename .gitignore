@@ -13,5 +13,7 @@ data/analytical/
 .env.*
 !.env.example
 node_modules/
+.pnpm-store/
 dist/
+frontend/public/data/
 *.duckdb*

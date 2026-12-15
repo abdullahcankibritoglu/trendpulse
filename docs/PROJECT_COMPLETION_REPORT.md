@@ -1,3 +1,3 @@
 # Project completion report
 
-TrendPulse is an internally runnable release candidate. The evidence pipeline and tests are complete for the supplied snapshot. Remaining release work is operational: install/runtime provisioning, security review, monitoring, domain/HTTPS, and an owner-approved refresh schedule. These are explicitly not claimed as completed.
+TrendPulse is a locally validated static release candidate with a companion FastAPI service. The supplied snapshot contains 21,900 observed rows across 30 topics, ending 2026-11-21. Python tests: 32 passed. TypeScript and Vite build passed. Seven browser views and key interactions were smoke tested locally. GitHub Pages publication is configured but no remote is attached, so no live URL or remote CI result is claimed. Figma V2 edits were blocked by the Starter plan call limit. Automated daily collection is not implemented, and the UI labels the historical snapshot.

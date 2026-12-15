@@ -33,6 +33,16 @@ The original Gate B note predates portfolio completion; see the implementation u
 
 Public deployment, live GDELT enrichment, and operator-owned HTTPS/monitoring are not claimed as complete.
 
+## Release implementation — 2026-12-15
+
+- [x] FastAPI API and React/TypeScript seven-view application with static fallback.
+- [x] Real-data export: 122 payloads, 30 topics, latest observation 2026-11-21.
+- [x] 32 Python tests, TypeScript check, Vite build, local browser smoke checks.
+- [x] GitHub Actions CI and Pages workflows prepared.
+- [ ] GitHub remote, workflow run, and public URL verification.
+- [ ] Figma V2 editing (Starter plan call limit).
+- [ ] Automated daily collection beyond supplied snapshot and full responsive screenshot suite.
+
 ## Gate C — implementation complete, acceptance documentation pending review
 
 - [x] EDA/statistical output engine, historical-only detectors, hypothesis output and synthetic benchmark created.

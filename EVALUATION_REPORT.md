@@ -35,4 +35,6 @@ The original `python` and `py` launcher commands initially returned command-not-
 
 ## Gate C execution results
 
+Historical Gate C results below are superseded by release validation. On 2026-12-15, `.venv\\Scripts\\python.exe -m pytest -q` passed 32 tests with 17 non-fatal warnings. The corrected complete-week joint moving-block primary result was p≈.013 and log effect≈.01187 across 103 common weeks. The analytics pipeline processed 21,900 observations and evaluated 60 topic/horizon forecasts. Static export generated 122 JSON payloads. TypeScript checking and Vite production build passed. Local browser smoke checks covered all seven views, comparison, forecast, watchlist persistence, report, and health. No remote CI or public URL was verified.
+
 Gate B regression passed 11/11 before implementation. After Gate C additions, `.venv\\Scripts\\python.exe -m pytest -q` passed 14/14 in 8.04s. The analysis pipeline created 21,900 statistical-intelligence rows covering all 30 topics and 730 dates; raw manifest verification remains 30 assets with zero hash mismatches.
