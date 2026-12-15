@@ -44,7 +44,7 @@ class SilverResult:
 
 
 def parse_wikimedia_timestamp(value: object) -> date:
-    if not isinstance(value, str):
+    if not isinstance(value, str) or len(value) != 10 or not value.isascii() or not value.isdigit():
         raise ValueError("timestamp must be a string")
     parsed = datetime.strptime(value, "%Y%m%d%H")
     if parsed.hour != 0:
@@ -56,6 +56,8 @@ def _parse_record(record: object, topic_id: str, snapshot: Snapshot, source_hash
     if not isinstance(record, dict):
         raise ValueError("record is not an object")
     observed_date = parse_wikimedia_timestamp(record.get("timestamp"))
+    if not date.fromisoformat(snapshot.start_date) <= observed_date <= date.fromisoformat(snapshot.end_date):
+        raise ValueError("observation outside manifest date range")
     views = record.get("views")
     if not isinstance(views, int) or isinstance(views, bool) or views < 0:
         raise ValueError("views must be a non-negative integer")
@@ -66,6 +68,9 @@ def _parse_record(record: object, topic_id: str, snapshot: Snapshot, source_hash
     article = record.get("article")
     if not isinstance(article, str) or not article:
         raise ValueError("article must be a non-empty string")
+    expected_article = next(t["wiki_article"] for t in snapshot.topic_catalog if t["id"] == topic_id)
+    if article.replace(" ", "_") != expected_article.replace(" ", "_"):
+        raise ValueError("article does not match topic registry")
     return PageviewRow(
         topic_id=topic_id,
         date_utc=observed_date,

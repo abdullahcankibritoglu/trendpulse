@@ -26,7 +26,13 @@ def main() -> int:
     if args.end < args.start or args.interval < 1:
         parser.error("end must not precede start; interval must be at least one second")
     topics = json.loads(args.catalog.read_text(encoding="utf-8"))
+    if args.end >= datetime.now(UTC).date():
+        parser.error('Only complete past UTC days may be requested')
     manifest = args.raw_directory / "run.json"
+    if manifest.exists():
+        saved = json.loads(manifest.read_text(encoding='utf-8'))
+        if saved['start'] != str(args.start) or saved['end'] != str(args.end) or saved['topics'] != topics:
+            parser.error('Existing snapshot manifest differs; choose a new raw directory')
     if not manifest.exists():
         args.raw_directory.mkdir(parents=True, exist_ok=True)
         manifest.write_text(json.dumps({"batch_id": args.raw_directory.name, "start": str(args.start), "end": str(args.end), "topics": topics, "source": "wikimedia_pageviews", "created_at_utc": datetime.now(UTC).isoformat()}, indent=2), encoding="utf-8")

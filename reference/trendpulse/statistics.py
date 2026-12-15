@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import json
+import hashlib
 import duckdb
 import numpy as np
 import pandas as pd
@@ -16,7 +17,9 @@ WINDOWS = (7, 14, 28, 56)
 
 def load_pageviews(parquet: Path) -> pd.DataFrame:
     db = duckdb.connect(":memory:")
-    frame = db.execute("SELECT topic_id, date_utc, views FROM read_parquet(?) ORDER BY topic_id, date_utc", [str(parquet)]).df()
+    frame = db.execute("SELECT * FROM read_parquet(?) ORDER BY topic_id, date_utc", [str(parquet)]).df()
+    db.close()
+    frame["input_parquet_sha256"] = hashlib.sha256(parquet.read_bytes()).hexdigest()
     # DuckDB Date values are calendar days. Keep them as UTC-naive midnights in
     # pandas so derived Parquet retains a DATE-compatible canonical grain.
     frame["date_utc"] = pd.to_datetime(frame["date_utc"], utc=True).dt.tz_localize(None)
@@ -30,6 +33,16 @@ def _mad(values: np.ndarray) -> float:
 
 def _features(topic: pd.DataFrame, iforest_calibration_days: int = 365) -> pd.DataFrame:
     g = topic.copy().sort_values("date_utc").reset_index(drop=True)
+    g["date_utc"] = pd.to_datetime(g.date_utc, utc=True).dt.tz_localize(None)
+    if g.empty or g.topic_id.nunique() != 1 or g.date_utc.duplicated().any():
+        raise ValueError("Expected one nonempty topic with unique dates")
+    if not g.date_utc.eq(g.date_utc.dt.normalize()).all():
+        raise ValueError("Dates must be UTC midnight")
+    if (g.views.dropna() < 0).any() or not np.isfinite(g.views.dropna()).all():
+        raise ValueError("Views must be finite and nonnegative")
+    topic_id = g.topic_id.iloc[0]
+    g = g.set_index("date_utc").reindex(pd.date_range(g.date_utc.min(), g.date_utc.max(), freq="D")).rename_axis("date_utc").reset_index()
+    g["topic_id"] = topic_id
     x = g["views"].astype(float)
     history = x.shift(1)  # Every operational baseline excludes the target observation.
     for window in WINDOWS:
@@ -62,14 +75,25 @@ def _features(topic: pd.DataFrame, iforest_calibration_days: int = 365) -> pd.Da
     g["seasonal_flag_8"] = g["seasonal_zscore_8"] >= 3.0
     g["iforest_score"] = np.nan
     g["iforest_flag"] = False
-    if len(g) > iforest_calibration_days:
+    g["iforest_fit_cutoff"] = pd.NaT
+    if len(g) > iforest_calibration_days and x.iloc[:iforest_calibration_days].notna().all() and x.iloc[:iforest_calibration_days].nunique() > 1:
         raw = np.c_[np.log1p(x.to_numpy()), np.sin(2 * np.pi * dow / 7), np.cos(2 * np.pi * dow / 7)]
         model = IsolationForest(n_estimators=200, contamination=0.05, random_state=20261129)
         model.fit(raw[:iforest_calibration_days])
-        scores = model.score_samples(raw)
+        scores = np.full(len(g), np.nan)
+        valid = np.isfinite(raw).all(axis=1)
+        scores[valid] = model.score_samples(raw[valid])
         cutoff = np.quantile(scores[:iforest_calibration_days], 0.05)
         g.loc[iforest_calibration_days:, "iforest_score"] = scores[iforest_calibration_days:]
         g.loc[iforest_calibration_days:, "iforest_flag"] = scores[iforest_calibration_days:] < cutoff
+        g.loc[iforest_calibration_days:, "iforest_fit_cutoff"] = g.date_utc.iloc[iforest_calibration_days-1]
+    for flag, score, warmup in [("zscore_flag_28", "zscore_28", 28), ("robust_zscore_flag_28", "robust_zscore_28", 28), ("percentile_flag_56", "percentile_excess_56", 56), ("seasonal_flag_8", "seasonal_zscore_8", 56), ("iforest_flag", "iforest_score", iforest_calibration_days)]:
+        available = g[score].notna() & x.notna()
+        g[flag] = g[flag].astype("boolean").where(available, pd.NA)
+        g[flag + "_status"] = np.where(x.isna(), "missing_observation", np.where(np.arange(len(g)) < warmup, "warmup", np.where(available, "available", "undefined_or_incomplete_history")))
+    g["historical_sample_count_28"] = history.rolling(28, min_periods=1).count()
+    g["method_config_id"] = "historical-statistics-v2"
+    g["baseline_cutoff"] = g.date_utc - pd.Timedelta(days=1)
     g["calculation_status"] = np.where(g["rolling_median_28"].isna(), "warmup", "available")
     return g
 
@@ -99,32 +123,65 @@ def eda_tables(frame: pd.DataFrame, catalog: Path) -> tuple[pd.DataFrame, pd.Dat
 
 
 def weekday_weekend_test(frame: pd.DataFrame, seed: int = 20261129, iterations: int = 2000) -> pd.DataFrame:
-    df = frame.copy(); df["week"] = df.date_utc.dt.isocalendar().year.astype(str) + "-" + df.date_utc.dt.isocalendar().week.astype(str)
-    df["weekday"] = df.date_utc.dt.dayofweek < 5
-    weekly = df.groupby(["topic_id", "week", "weekday"], as_index=False).views.mean().pivot(index=["topic_id", "week"], columns="weekday", values="views").dropna()
-    weekly.columns = ["weekend", "weekday"]
-    difference = np.log1p(weekly.weekday) - np.log1p(weekly.weekend)
-    observed = float(difference.mean())
-    rng = np.random.default_rng(seed)
-    # Swap labels inside each week: preserves a weekly temporal block and values.
-    simulated = np.array([np.mean(difference.to_numpy() * rng.choice([-1, 1], size=len(difference))) for _ in range(iterations)])
-    p_value = (1 + np.sum(np.abs(simulated) >= abs(observed))) / (iterations + 1)
-    boot = np.array([rng.choice(difference, size=len(difference), replace=True).mean() for _ in range(iterations)])
-    return pd.DataFrame([{"question": "weekday_vs_weekend_log_attention", "method": "within_week_label_permutation", "effect_log_ratio": observed, "ci_low": np.quantile(boot,.025), "ci_high": np.quantile(boot,.975), "p_value": p_value, "n_weekly_pairs": len(difference), "limitation": "Topic-week pairs are repeated and topics are purposively selected; result is descriptive, not population inference."}])
+    """Joint circular moving-block bootstrap of complete calendar-week contrasts.
+
+    Topics are fixed and resampled together; blocks retain local serial dependence.
+    Approximate centered-bootstrap null assumes weakly stationary weekly contrasts.
+    Block lengths are predeclared sensitivity analyses, not separate discoveries.
+    """
+    df = frame.copy()
+    df["date_utc"] = pd.to_datetime(df.date_utc, utc=True).dt.tz_localize(None)
+    if df.duplicated(["topic_id", "date_utc"]).any():
+        raise ValueError("Duplicate topic/date")
+    df["weekday"] = df.date_utc.dt.dayofweek
+    df["week"] = df.date_utc - pd.to_timedelta(df.weekday, unit="D")
+    complete = df.groupby(["topic_id", "week"]).filter(lambda g: len(g) == 7 and g.weekday.nunique() == 7 and g.views.notna().all())
+    contrasts = complete.groupby(["topic_id", "week"]).apply(lambda g: np.log1p(g.loc[g.weekday < 5, "views"].mean()) - np.log1p(g.loc[g.weekday >= 5, "views"].mean()), include_groups=False)
+    if contrasts.empty:
+        raise ValueError("No complete calendar weeks")
+    panel = contrasts.unstack("topic_id").reindex(columns=sorted(df.topic_id.unique())).sort_index()
+    # Avoid joining observations across missing weeks: require a complete common calendar.
+    panel = panel.reindex(pd.date_range(panel.index.min(), panel.index.max(), freq="7D"))
+    if panel.isna().any().any():
+        raise ValueError("Joint inference requires complete common weeks across topics")
+    values = panel.to_numpy(); n = len(values)
+    if n < 16 or iterations < 100:
+        raise ValueError("Need at least 16 common weeks and 100 resamples")
+    observed = float(values.mean()); records = []
+    for block in (2, 4, 8):
+        rng = np.random.default_rng(seed + block)
+        estimates = []
+        for _ in range(iterations):
+            starts = rng.integers(0, n, size=int(np.ceil(n / block)))
+            indices = ((starts[:, None] + np.arange(block)) % n).ravel()[:n]
+            estimates.append(values[indices, :].mean())
+        estimates = np.asarray(estimates)
+        null = estimates - observed
+        records.append({"question": "weekday_vs_weekend_log_attention", "method": "joint_circular_moving_block_bootstrap", "block_weeks": block, "primary_analysis": block == 4, "effect_log_ratio": observed, "ci_low": float(np.quantile(estimates, .025)), "ci_high": float(np.quantile(estimates, .975)), "p_value": float((1 + np.sum(np.abs(null) >= abs(observed))) / (iterations + 1)), "n_weekly_pairs": values.size, "n_common_weeks": n, "seed": seed + block, "limitation": "Approximate inference assumes weakly stationary weekly contrasts; circular boundaries and block choice matter. Fixed purposive topics, no population inference."})
+    return pd.DataFrame(records)
 
 
 def inject_and_benchmark(frame: pd.DataFrame, seed: int = 20261129) -> pd.DataFrame:
     rng = np.random.default_rng(seed); records=[]
     for topic, g in frame.groupby("topic_id", sort=True):
+        g = g.sort_values("date_utc").reset_index(drop=True)
         values=g.views.to_numpy(dtype=float).copy(); n=len(values); start=365
+        if n < 579:
+            raise ValueError("Synthetic evaluation needs at least 579 daily observations")
         spike=start+int(rng.integers(30,90)); shift=start+int(rng.integers(140,200)); labels=np.zeros(n,dtype=bool)
         values[spike] *= 4; labels[spike]=True; values[shift:shift+14] *= 2; labels[shift:shift+14]=True
         altered=g.copy(); altered["views"]=np.rint(values).astype(int); out=_features(altered)
+        original = _features(g)
         for method, column in [("zscore","zscore_flag_28"),("robust_zscore","robust_zscore_flag_28"),("percentile","percentile_flag_56"),("seasonal_zscore","seasonal_flag_8"),("isolation_forest","iforest_flag")]:
-            flags=out[column].to_numpy(dtype=bool); injected=labels & (np.arange(n)>=start); first=np.where(flags & injected)[0]
-            records.append({"topic_id":topic,"method":method,"injected_points":int(injected.sum()),"detected_in_injected_interval":bool(first.size),"first_detection_delay_days":int(first[0]-np.where(injected)[0][0]) if first.size else np.nan,"alerts_outside_injected_evaluation":int((flags & ~labels & (np.arange(n)>=start)).sum()),"seed":seed})
+            flags=out[column].fillna(False).to_numpy(dtype=bool)
+            baseline_flags = original[column].fillna(False).to_numpy(dtype=bool)
+            outside = ~labels & (np.arange(n) >= start)
+            for event_type, begin, end in [("spike", spike, spike+1), ("sustained_shift", shift, shift+14)]:
+                eligible = out[column].iloc[begin:end].notna().any()
+                first = np.flatnonzero(flags[begin:end])
+                records.append({"topic_id":topic,"method":method,"event_type":event_type,"eligible":int(eligible),"injected_points":end-begin,"detected_in_injected_interval":float(bool(first.size)) if eligible else np.nan,"first_detection_delay_days":int(first[0]) if first.size else np.nan,"alerts_outside_injected_evaluation":int((flags & outside).sum()),"original_alerts_outside_injected_evaluation":int((baseline_flags & outside).sum()),"seed":seed})
     result=pd.DataFrame(records)
-    return result.groupby("method",as_index=False).agg(topics=("topic_id","count"), detection_rate=("detected_in_injected_interval","mean"), median_delay_days=("first_detection_delay_days","median"), alerts_outside_injected_evaluation=("alerts_outside_injected_evaluation","sum"), seed=("seed","first"))
+    return result.groupby(["method", "event_type"],as_index=False).agg(topics=("topic_id","count"), eligible_events=("eligible","sum"), detection_rate=("detected_in_injected_interval","mean"), median_delay_days=("first_detection_delay_days","median"), alerts_outside_injected_evaluation=("alerts_outside_injected_evaluation","sum"), original_alerts_outside_injected_evaluation=("original_alerts_outside_injected_evaluation","sum"), seed=("seed","first"))
 
 
 def write_parquet(frame: pd.DataFrame, path: Path) -> None:

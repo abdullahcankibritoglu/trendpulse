@@ -20,7 +20,18 @@
 - [x] Five isolated Academy lessons added.
 - [ ] Chief Architect review/approval of Gate B.
 
-No statistical modeling, machine learning, FastAPI service, or frontend has been implemented.
+The original Gate B note predates portfolio completion; see the implementation update below.
+
+## Portfolio completion update — 2026-12-15
+
+- [x] Ingestion restart cooldown, immutable attempts, Retry-After date parsing, and GDELT payload validation.
+- [x] Silver topic/date validation, canonical overlap handling, transactional warehouse load, and atomic publication pointer.
+- [x] Dependence-aware complete-week inference, nullable detector states, separate spike/shift benchmark, product metrics, and temporal forecasts.
+- [x] Dependency-free local API and Figma-aligned frontend shell added.
+- [x] Documentation, runbook, deployment boundary, and model limitations recorded.
+- [x] `compileall` and `.venv\Scripts\python.exe -m pytest -q`: 30 passed (16 non-fatal deprecation warnings).
+
+Public deployment, live GDELT enrichment, and operator-owned HTTPS/monitoring are not claimed as complete.
 
 ## Gate C — implementation complete, acceptance documentation pending review
 

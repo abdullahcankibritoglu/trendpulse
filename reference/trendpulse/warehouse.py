@@ -21,6 +21,7 @@ def build_warehouse(database_path: Path, snapshot: Snapshot, result: SilverResul
     run_id = f"{snapshot.snapshot_id}-{uuid4().hex[:12]}"
     db = duckdb.connect(str(database_path))
     try:
+        db.execute("BEGIN TRANSACTION")
         db.execute(_sql_file("01_schema.sql"))
         started = datetime.now(UTC)
         db.execute(
@@ -51,6 +52,10 @@ def build_warehouse(database_path: Path, snapshot: Snapshot, result: SilverResul
             ],
         )
         db.execute(_sql_file("02_analytical_views.sql"))
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
     finally:
         db.close()
     return run_id
